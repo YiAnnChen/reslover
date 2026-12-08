@@ -1,7 +1,7 @@
 BUILD_DIR = build
 TARGET := STM32F446RE
-RTT_ADDR := 0x20000000
 BUILD_TYPE := Debug
+FIRMWARE := $(BUILD_DIR)/easyresolver.elf
 
 all:
 	mkdir -p $(BUILD_DIR)
@@ -15,10 +15,15 @@ clean:
 	rm -rf $(BUILD_DIR)
 
 flash:
-	@-pyocd flash -t $(TARGET) $(BUILD_DIR)/easyresolver.elf
+	@-pyocd flash -t $(TARGET) $(FIRMWARE)
 
 monitor:
-	@-pyocd rtt -t $(TARGET) -a $(RTT_ADDR)
+	@rtt_addr=$$(arm-none-eabi-nm --defined-only "$(FIRMWARE)" | awk '{ sub(/\r$$/, "") } $$3 == "_SEGGER_RTT" { print "0x" $$1 }'); \
+	if [ -z "$$rtt_addr" ]; then \
+		printf '%s\n' 'RTT symbol not found. Build the firmware with make first.' >&2; \
+		exit 1; \
+	fi; \
+	pyocd rtt -t $(TARGET) -a "$$rtt_addr"
 
 debug:
 	@-pyocd gdbserver -t $(TARGET) --persist

@@ -30,8 +30,7 @@ typedef struct
 static char rttUpBuffer[RTT_UP_BUFFER_SIZE];
 static char rttDownBuffer[RTT_DOWN_BUFFER_SIZE];
 
-/* The linker places this symbol at 0x20000000, matching `make monitor`. */
-__attribute__((section(".rtt"), used)) RTT_ControlBlock _SEGGER_RTT = {
+RTT_ControlBlock _SEGGER_RTT = {
   .id = "SEGGER RTT",
   .max_up_buffers = 1U,
   .max_down_buffers = 1U,

@@ -54,6 +54,8 @@ dkms.conf
 .mxproject
 .cproject
 build/
+# Local CMake compilation database
+compile_commands.json
 .cache/
 cmake-*/
 

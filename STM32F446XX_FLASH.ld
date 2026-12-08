@@ -156,7 +156,6 @@ SECTIONS
   {
     . = ALIGN(4);
     _sdata = .;        /* create a global symbol at data start */
-    KEEP(*(.rtt))      /* RTT control block at 0x20000000 */
     *(.data)           /* .data sections */
     *(.data*)          /* .data* sections */
     *(.RamFunc)        /* .RamFunc sections */
@@ -244,7 +243,6 @@ SECTIONS
   /DISCARD/ :
   {
     libc.a:* ( * )
-    libm.a:* ( * )
     libgcc.a:* ( * )
   }
 

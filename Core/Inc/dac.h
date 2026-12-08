@@ -41,7 +41,7 @@ extern DAC_HandleTypeDef hdac;
 void MX_DAC_Init(void);
 
 /* USER CODE BEGIN Prototypes */
-void DAC_StartSine10kHz(void);
+void DAC_StartSineDMA(void);
 
 /* USER CODE END Prototypes */
 
